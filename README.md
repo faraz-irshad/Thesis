@@ -184,7 +184,3 @@ The checked-in `config.yaml` stores both normal project settings and Colab-speci
 - `training.experiment_name` determines the new experiment/adapter location;
 - `rendering.balance_melody_accompaniment` enables optional balanced WAV derivatives;
 - `rendering.soundfont_path` must be set for reliable FluidSynth rendering.
-
-## License
-
-No license file is currently included in this repository. Add one before redistributing or publishing the project.
