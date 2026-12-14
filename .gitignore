@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.venv-inference/
+
+# Web
+node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Local data and outputs (large or generated)
+artifacts/
+results/
+*/token_cache/
+*.wav
+!data/demo/**/*.wav
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Env, OS, IDE
+.env
+*.log
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,159 @@
+# Test Traceability
+
+Requirement ID -> tests
+
+- `FR-CLI-01`
+  - `tests/structure/test_project_contract.py::test_project_entry_points_resolve_to_importable_modules`
+- `FR-GEN-01`
+  - `tests/unit/test_generation.py::test_scripted_generator_is_deterministic_for_seed`
+  - `tests/unit/test_generation.py::test_scripted_generator_preserves_melody_and_adds_notes`
+  - `tests/unit/test_generation.py::test_scripted_generator_varies_by_style`
+- `NFR-CONFIG-01`
+  - `tests/structure/test_project_contract.py::test_config_yaml_contains_settings_fields`
+  - `tests/unit/test_generation.py::test_settings_loads_config_relative_paths`
+  - `tests/unit/test_generation.py::test_settings_rejects_invalid_config_shapes[[]]`
+  - `tests/unit/test_generation.py::test_settings_rejects_invalid_config_shapes[model: []\ngeneration: {}\nrendering: {}]`
+  - `tests/unit/test_generation.py::test_settings_rejects_invalid_config_shapes[model: {}]`
+- `US-01`
+  - `tests/integration/test_api.py::test_api_create_job_returns_accepted_status`
+  - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[-melody.mid]`
+  - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[C:\\private/score.MIDI-score.MIDI]`
+  - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[melody.MID-melody.MID]`
+  - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[melody.MiDi-melody.MiDi]`
+  - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[melody.mid-melody.mid]`
+  - `web/e2e/app.spec.ts::test_e2e_demo_upload_generates_and_downloads_both_formats`
+- `US-02`
+  - `web/e2e/app.spec.ts::test_e2e_demo_upload_generates_and_downloads_both_formats`
+- `US-03`
+  - `tests/component/test_job_service.py::test_api_factory_builds_requested_mode_without_model_runtime[demo]`
+  - `tests/component/test_job_service.py::test_api_factory_builds_requested_mode_without_model_runtime[real]`
+  - `tests/integration/test_api.py::test_api_health_reports_service_mode[demo-False]`
+  - `tests/integration/test_api.py::test_api_health_reports_service_mode[demo-True]`
+  - `tests/integration/test_api.py::test_api_health_reports_service_mode[real-None]`
+  - `tests/test_smoke.py::test_demo_api_journey_completes_and_downloads_both_formats[baroque]`
+  - `tests/test_smoke.py::test_demo_api_journey_completes_and_downloads_both_formats[romantic]`
+  - `tests/unit/test_generation.py::test_replay_generator_loads_manifest_hit`
+  - `tests/unit/test_generation.py::test_replay_generator_rejects_missing_or_unsafe_entries[empty-No demo examples]`
+  - `tests/unit/test_generation.py::test_replay_generator_rejects_missing_or_unsafe_entries[missing-No demo examples]`
+  - `tests/unit/test_generation.py::test_replay_generator_rejects_missing_or_unsafe_entries[missing-key-No saved real output]`
+  - `tests/unit/test_generation.py::test_replay_generator_rejects_missing_or_unsafe_entries[unsafe-outside]`
+  - `web/e2e/app.spec.ts::test_e2e_health_failure_warns_and_disables_generate`
+  - `web/src/test/frontend.test.tsx::test_pages_generate_disabled_for_missing_file_or_unavailable_service`
+- `US-04`
+  - `tests/integration/test_api.py::test_api_rejects_bad_style`
+  - `tests/integration/test_api.py::test_api_rejects_content_length_mismatch`
+  - `tests/integration/test_api.py::test_api_rejects_empty_upload`
+  - `tests/integration/test_api.py::test_api_rejects_unparsable_midi`
+  - `tests/integration/test_api.py::test_api_rejects_upload_over_byte_limit`
+  - `tests/unit/test_codec_render_balance.py::test_codec_ignores_drum_instruments`
+  - `tests/unit/test_codec_render_balance.py::test_codec_roundtrips_non_drum_note_values`
+  - `tests/unit/test_upload.py::test_upload_enforces_byte_limit[20971520-True]`
+  - `tests/unit/test_upload.py::test_upload_enforces_byte_limit[20971521-False]`
+  - `tests/unit/test_upload.py::test_upload_enforces_duration_limit[90.0-True]`
+  - `tests/unit/test_upload.py::test_upload_enforces_duration_limit[90.001-False]`
+  - `tests/unit/test_upload.py::test_upload_enforces_note_count_limit[20000-True]`
+  - `tests/unit/test_upload.py::test_upload_enforces_note_count_limit[20001-False]`
+  - `tests/unit/test_upload.py::test_upload_ignores_drum_notes`
+  - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[-melody.mid]`
+  - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[C:\\private/score.MIDI-score.MIDI]`
+  - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[melody.MID-melody.MID]`
+  - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[melody.MiDi-melody.MiDi]`
+  - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[melody.mid-melody.mid]`
+  - `tests/unit/test_upload.py::test_upload_rejects_empty_payload`
+  - `tests/unit/test_upload.py::test_upload_rejects_invalid_midi_bytes`
+  - `tests/unit/test_upload.py::test_upload_rejects_unsupported_extension`
+  - `web/e2e/app.spec.ts::test_e2e_upload_rejects_unsupported_extension`
+  - `web/src/test/frontend.test.tsx::test_pages_file_checks_reject_%s`
+- `US-05`
+  - `tests/component/test_job_service.py::test_job_service_completes_valid_generation`
+  - `tests/component/test_job_service.py::test_job_service_returns_independent_status_copies`
+  - `tests/integration/test_api.py::test_api_create_job_returns_accepted_status`
+  - `tests/integration/test_api.py::test_api_returns_not_found_for_unknown_resources[/api/jobs/unknown/midi]`
+  - `tests/integration/test_api.py::test_api_returns_not_found_for_unknown_resources[/api/jobs/unknown/wav]`
+  - `tests/integration/test_api.py::test_api_returns_not_found_for_unknown_resources[/api/jobs/unknown]`
+  - `tests/integration/test_api.py::test_api_returns_not_found_for_unknown_resources[/api/previews/unknown]`
+  - `tests/unit/test_generation.py::test_generation_service_emits_generating_then_rendering`
+  - `web/src/test/frontend.test.tsx::test_store_generate_enters_status_after_accepted_submission`
+  - `web/src/test/frontend.test.tsx::test_store_polling_moves_completed_job_to_result`
+- `US-06`
+  - `tests/component/test_job_service.py::test_job_service_renders_input_preview`
+  - `tests/integration/test_api.py::test_api_renders_and_serves_input_preview`
+  - `tests/unit/test_codec_render_balance.py::test_numpy_renderer_produces_wav_data`
+  - `tests/unit/test_codec_render_balance.py::test_render_wav_rejects_invalid_backend_or_sample_rate[numpy-0]`
+  - `tests/unit/test_codec_render_balance.py::test_render_wav_rejects_invalid_backend_or_sample_rate[unknown-8000]`
+  - `tests/unit/test_codec_render_balance.py::test_render_wav_writes_readable_numpy_audio`
+  - `web/src/test/frontend.test.tsx::test_pages_playing_second_audio_pauses_first`
+- `US-07`
+  - `tests/unit/test_codec_render_balance.py::test_balance_changes_velocity_without_mutating_source`
+  - `tests/unit/test_codec_render_balance.py::test_balance_rejects_invalid_parameters[kwargs0]`
+  - `tests/unit/test_codec_render_balance.py::test_balance_rejects_invalid_parameters[kwargs1]`
+  - `tests/unit/test_codec_render_balance.py::test_balance_rejects_invalid_parameters[kwargs2]`
+  - `tests/unit/test_codec_render_balance.py::test_balance_rejects_invalid_parameters[kwargs3]`
+  - `tests/unit/test_codec_render_balance.py::test_balance_rejects_invalid_parameters[kwargs4]`
+  - `tests/unit/test_codec_render_balance.py::test_balance_rejects_invalid_parameters[kwargs5]`
+  - `tests/unit/test_codec_render_balance.py::test_balance_uses_closest_one_to_one_note_match`
+  - `tests/unit/test_codec_render_balance.py::test_codec_roundtrips_non_drum_note_values`
+  - `tests/unit/test_validation.py::test_validation_accepts_preserved_melody_with_added_note`
+  - `tests/unit/test_validation.py::test_validation_accepts_tolerance_boundaries[expected0-generated0]`
+  - `tests/unit/test_validation.py::test_validation_accepts_tolerance_boundaries[expected1-generated1]`
+  - `tests/unit/test_validation.py::test_validation_matches_duplicate_notes_one_to_one`
+  - `tests/unit/test_validation.py::test_validation_rejects_duration_beyond_tolerance`
+  - `tests/unit/test_validation.py::test_validation_rejects_onset_beyond_tolerance`
+  - `tests/unit/test_validation.py::test_validation_requires_equal_pitch`
+  - `tests/unit/test_validation.py::test_validation_selects_closest_matching_candidate`
+- `US-08`
+  - `tests/component/test_job_service.py::test_job_service_completes_valid_generation`
+  - `tests/component/test_job_service.py::test_job_service_records_generator_exception`
+  - `tests/unit/test_generation.py::test_generation_service_preserves_validation_failure`
+  - `tests/unit/test_validation.py::test_validation_rejects_output_without_added_notes`
+  - `tests/unit/test_validation.py::test_validation_reports_both_failure_reasons`
+  - `tests/unit/test_validation.py::test_validation_reports_missing_melody_notes`
+  - `web/src/test/frontend.test.tsx::test_store_polling_zero_accompaniment_becomes_failure`
+- `US-09`
+  - `tests/integration/test_api.py::test_api_downloads_completed_midi_and_wav`
+  - `tests/integration/test_api.py::test_api_returns_conflict_for_unfinished_result[midi]`
+  - `tests/integration/test_api.py::test_api_returns_conflict_for_unfinished_result[wav]`
+  - `tests/integration/test_api.py::test_api_returns_not_found_for_unknown_resources[/api/jobs/unknown/midi]`
+  - `tests/integration/test_api.py::test_api_returns_not_found_for_unknown_resources[/api/jobs/unknown/wav]`
+  - `tests/integration/test_api.py::test_api_returns_not_found_for_unknown_resources[/api/jobs/unknown]`
+  - `tests/integration/test_api.py::test_api_returns_not_found_for_unknown_resources[/api/previews/unknown]`
+  - `tests/integration/test_api.py::test_api_supports_valid_and_invalid_byte_ranges`
+  - `tests/test_smoke.py::test_demo_api_journey_completes_and_downloads_both_formats[baroque]`
+  - `tests/test_smoke.py::test_demo_api_journey_completes_and_downloads_both_formats[romantic]`
+  - `web/e2e/app.spec.ts::test_e2e_demo_upload_generates_and_downloads_both_formats`
+  - `web/src/test/frontend.test.tsx::test_pages_error_shows_hint_and_midi_fallback_download`
+  - `web/src/test/frontend.test.tsx::test_store_polling_audio_failure_keeps_midi_download_url`
+- `US-10`
+  - `tests/component/test_job_service.py::test_job_service_records_generator_exception`
+  - `tests/component/test_job_service.py::test_job_service_rejects_submission_when_queue_is_full`
+  - `tests/integration/test_api.py::test_api_rejects_job_when_queue_is_full`
+  - `tests/unit/test_generation.py::test_generation_service_captures_renderer_exception`
+  - `tests/unit/test_generation.py::test_generation_service_propagates_generator_exception`
+  - `tests/unit/test_generation.py::test_generation_service_returns_render_failure_without_raising`
+  - `web/src/test/frontend.test.tsx::test_pages_error_shows_hint_and_midi_fallback_download`
+  - `web/src/test/frontend.test.tsx::test_store_polling_eight_failures_become_connection_error`
+  - `web/src/test/frontend.test.tsx::test_store_polling_missing_job_becomes_unavailable_error`
+- `US-11`
+  - `web/src/test/frontend.test.tsx::test_store_reset_actions_preserve_or_clear_setup_as_defined`
+- `US-12`
+  - `tests/component/test_job_service.py::test_job_service_close_stops_worker`
+  - `web/e2e/app.spec.ts::test_e2e_close_app_shows_ended_session`
+  - `web/src/test/frontend.test.tsx::test_store_reset_actions_preserve_or_clear_setup_as_defined`
+- `US-14`
+  - `web/src/test/frontend.test.tsx::test_pages_arrow_key_switches_style_radio`
+- `US-21`
+  - `tests/test_architecture.py::test_architecture_modules_are_flat_and_obey_dependency_rules`
+  - `tests/test_architecture.py::test_architecture_modules_import_without_model_runtime`
+  - `tests/test_smoke.py::test_demo_api_journey_completes_and_downloads_both_formats[baroque]`
+  - `tests/test_smoke.py::test_demo_api_journey_completes_and_downloads_both_formats[romantic]`
+  - `web/e2e/app.spec.ts::test_e2e_demo_upload_generates_and_downloads_both_formats`
+
+Requirement IDs with no test
+
+- `US-13`
+- `US-15`
+- `US-16`
+- `US-17`
+- `US-18`
+- `US-19`
+- `US-20`
