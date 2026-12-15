@@ -2,13 +2,13 @@
 
 Requirement ID -> tests
 
-- `FR-CLI-01`
-  - `tests/structure/test_project_contract.py::test_project_entry_points_resolve_to_importable_modules`
-- `FR-GEN-01`
+- `FR-GN-01`
   - `tests/unit/test_generation.py::test_scripted_generator_is_deterministic_for_seed`
   - `tests/unit/test_generation.py::test_scripted_generator_preserves_melody_and_adds_notes`
   - `tests/unit/test_generation.py::test_scripted_generator_varies_by_style`
-- `NFR-CONFIG-01`
+- `FR-OP-03`
+  - `tests/structure/test_project_contract.py::test_project_entry_points_resolve_to_importable_modules`
+- `NFR-MP-03`
   - `tests/structure/test_project_contract.py::test_config_yaml_contains_settings_fields`
   - `tests/unit/test_generation.py::test_settings_loads_config_relative_paths`
   - `tests/unit/test_generation.py::test_settings_rejects_invalid_config_shapes[[]]`

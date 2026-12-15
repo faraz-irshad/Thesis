@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.structure
-@pytest.mark.req("NFR-CONFIG-01")
+@pytest.mark.req("NFR-MP-03")
 def test_config_yaml_contains_settings_fields():
     config_path = ROOT / "config.yaml"
     source = yaml.safe_load(config_path.read_text(encoding="utf-8"))
@@ -28,7 +28,7 @@ def test_config_yaml_contains_settings_fields():
 
 
 @pytest.mark.structure
-@pytest.mark.req("FR-CLI-01")
+@pytest.mark.req("FR-OP-03")
 def test_project_entry_points_resolve_to_importable_modules():
     try:
         import tomllib

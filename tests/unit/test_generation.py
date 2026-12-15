@@ -71,7 +71,7 @@ def test_generation_service_preserves_validation_failure(melody):
 
 
 @pytest.mark.unit
-@pytest.mark.req("FR-GEN-01")
+@pytest.mark.req("FR-GN-01")
 def test_scripted_generator_is_deterministic_for_seed(melody):
     first = ScriptedGenerator(seed=19).generate(melody, Style.BAROQUE)
     second = ScriptedGenerator(seed=19).generate(melody, Style.BAROQUE)
@@ -80,7 +80,7 @@ def test_scripted_generator_is_deterministic_for_seed(melody):
 
 
 @pytest.mark.unit
-@pytest.mark.req("FR-GEN-01")
+@pytest.mark.req("FR-GN-01")
 def test_scripted_generator_preserves_melody_and_adds_notes(melody):
     generated = ScriptedGenerator(seed=19).generate(melody, Style.BAROQUE)
     report = ValidationService().validate(melody, generated)
@@ -90,7 +90,7 @@ def test_scripted_generator_preserves_melody_and_adds_notes(melody):
 
 
 @pytest.mark.unit
-@pytest.mark.req("FR-GEN-01")
+@pytest.mark.req("FR-GN-01")
 def test_scripted_generator_varies_by_style(melody):
     baroque = ScriptedGenerator(seed=19).generate(melody, Style.BAROQUE)
     romantic = ScriptedGenerator(seed=19).generate(melody, Style.ROMANTIC)
@@ -135,7 +135,7 @@ def test_replay_generator_rejects_missing_or_unsafe_entries(tmp_path, melody, sc
 
 
 @pytest.mark.unit
-@pytest.mark.req("NFR-CONFIG-01")
+@pytest.mark.req("NFR-MP-03")
 def test_settings_loads_config_relative_paths(tmp_path):
     config = {
         "model": {"name": "fixture/model"},
@@ -154,7 +154,7 @@ def test_settings_loads_config_relative_paths(tmp_path):
 
 
 @pytest.mark.unit
-@pytest.mark.req("NFR-CONFIG-01")
+@pytest.mark.req("NFR-MP-03")
 @pytest.mark.parametrize("document", ["[]", "model: {}", "model: []\ngeneration: {}\nrendering: {}"])
 def test_settings_rejects_invalid_config_shapes(tmp_path, document):
     path = tmp_path / "config.yaml"
