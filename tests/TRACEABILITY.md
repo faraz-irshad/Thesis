@@ -21,9 +21,9 @@ Requirement ID -> tests
   - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[melody.MID-melody.MID]`
   - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[melody.MiDi-melody.MiDi]`
   - `tests/unit/test_upload.py::test_upload_normalizes_filename_and_supported_extensions[melody.mid-melody.mid]`
-  - `web/e2e/app.spec.ts::test_e2e_demo_upload_generates_and_downloads_both_formats`
+  - `web/e2e/app.spec.ts::Checks that a demo upload creates music and offers music and audio downloads.`
 - `US-02`
-  - `web/e2e/app.spec.ts::test_e2e_demo_upload_generates_and_downloads_both_formats`
+  - `web/e2e/app.spec.ts::Checks that a demo upload creates music and offers music and audio downloads.`
 - `US-03`
   - `tests/component/test_job_service.py::test_api_factory_builds_requested_mode_without_model_runtime[demo]`
   - `tests/component/test_job_service.py::test_api_factory_builds_requested_mode_without_model_runtime[real]`
@@ -37,8 +37,8 @@ Requirement ID -> tests
   - `tests/unit/test_generation.py::test_replay_generator_rejects_missing_or_unsafe_entries[missing-No demo examples]`
   - `tests/unit/test_generation.py::test_replay_generator_rejects_missing_or_unsafe_entries[missing-key-No saved real output]`
   - `tests/unit/test_generation.py::test_replay_generator_rejects_missing_or_unsafe_entries[unsafe-outside]`
-  - `web/e2e/app.spec.ts::test_e2e_health_failure_warns_and_disables_generate`
-  - `web/src/test/frontend.test.tsx::test_pages_generate_disabled_for_missing_file_or_unavailable_service`
+  - `web/e2e/app.spec.ts::Checks that a disconnected service warns the user and disables music creation.`
+  - `web/src/test/frontend.test.tsx::Checks that music creation is only available when a file and service are ready.`
 - `US-04`
   - `tests/integration/test_api.py::test_api_rejects_bad_style`
   - `tests/integration/test_api.py::test_api_rejects_content_length_mismatch`
@@ -62,8 +62,8 @@ Requirement ID -> tests
   - `tests/unit/test_upload.py::test_upload_rejects_empty_payload`
   - `tests/unit/test_upload.py::test_upload_rejects_invalid_midi_bytes`
   - `tests/unit/test_upload.py::test_upload_rejects_unsupported_extension`
-  - `web/e2e/app.spec.ts::test_e2e_upload_rejects_unsupported_extension`
-  - `web/src/test/frontend.test.tsx::test_pages_file_checks_reject_%s`
+  - `web/e2e/app.spec.ts::Checks that unsupported uploads are rejected with a clear message.`
+  - `web/src/test/frontend.test.tsx::Checks that invalid uploads are rejected: %s.`
 - `US-05`
   - `tests/component/test_job_service.py::test_job_service_completes_valid_generation`
   - `tests/component/test_job_service.py::test_job_service_returns_independent_status_copies`
@@ -73,8 +73,8 @@ Requirement ID -> tests
   - `tests/integration/test_api.py::test_api_returns_not_found_for_unknown_resources[/api/jobs/unknown]`
   - `tests/integration/test_api.py::test_api_returns_not_found_for_unknown_resources[/api/previews/unknown]`
   - `tests/unit/test_generation.py::test_generation_service_emits_generating_then_rendering`
-  - `web/src/test/frontend.test.tsx::test_store_generate_enters_status_after_accepted_submission`
-  - `web/src/test/frontend.test.tsx::test_store_polling_moves_completed_job_to_result`
+  - `web/src/test/frontend.test.tsx::Checks that a finished music request opens the results page.`
+  - `web/src/test/frontend.test.tsx::Checks that an accepted music request opens the progress page.`
 - `US-06`
   - `tests/component/test_job_service.py::test_job_service_renders_input_preview`
   - `tests/integration/test_api.py::test_api_renders_and_serves_input_preview`
@@ -82,7 +82,7 @@ Requirement ID -> tests
   - `tests/unit/test_codec_render_balance.py::test_render_wav_rejects_invalid_backend_or_sample_rate[numpy-0]`
   - `tests/unit/test_codec_render_balance.py::test_render_wav_rejects_invalid_backend_or_sample_rate[unknown-8000]`
   - `tests/unit/test_codec_render_balance.py::test_render_wav_writes_readable_numpy_audio`
-  - `web/src/test/frontend.test.tsx::test_pages_playing_second_audio_pauses_first`
+  - `web/src/test/frontend.test.tsx::Checks that playing one sound pauses the other.`
 - `US-07`
   - `tests/unit/test_codec_render_balance.py::test_balance_changes_velocity_without_mutating_source`
   - `tests/unit/test_codec_render_balance.py::test_balance_rejects_invalid_parameters[kwargs0]`
@@ -108,7 +108,7 @@ Requirement ID -> tests
   - `tests/unit/test_validation.py::test_validation_rejects_output_without_added_notes`
   - `tests/unit/test_validation.py::test_validation_reports_both_failure_reasons`
   - `tests/unit/test_validation.py::test_validation_reports_missing_melody_notes`
-  - `web/src/test/frontend.test.tsx::test_store_polling_zero_accompaniment_becomes_failure`
+  - `web/src/test/frontend.test.tsx::Checks that a finished request with no added music is treated as a failure.`
 - `US-09`
   - `tests/integration/test_api.py::test_api_downloads_completed_midi_and_wav`
   - `tests/integration/test_api.py::test_api_returns_conflict_for_unfinished_result[midi]`
@@ -120,9 +120,9 @@ Requirement ID -> tests
   - `tests/integration/test_api.py::test_api_supports_valid_and_invalid_byte_ranges`
   - `tests/test_smoke.py::test_demo_api_journey_completes_and_downloads_both_formats[baroque]`
   - `tests/test_smoke.py::test_demo_api_journey_completes_and_downloads_both_formats[romantic]`
-  - `web/e2e/app.spec.ts::test_e2e_demo_upload_generates_and_downloads_both_formats`
-  - `web/src/test/frontend.test.tsx::test_pages_error_shows_hint_and_midi_fallback_download`
-  - `web/src/test/frontend.test.tsx::test_store_polling_audio_failure_keeps_midi_download_url`
+  - `web/e2e/app.spec.ts::Checks that a demo upload creates music and offers music and audio downloads.`
+  - `web/src/test/frontend.test.tsx::Checks that an audio problem explains itself and still offers the music file.`
+  - `web/src/test/frontend.test.tsx::Checks that an audio problem still leaves the music download available.`
 - `US-10`
   - `tests/component/test_job_service.py::test_job_service_records_generator_exception`
   - `tests/component/test_job_service.py::test_job_service_rejects_submission_when_queue_is_full`
@@ -130,23 +130,23 @@ Requirement ID -> tests
   - `tests/unit/test_generation.py::test_generation_service_captures_renderer_exception`
   - `tests/unit/test_generation.py::test_generation_service_propagates_generator_exception`
   - `tests/unit/test_generation.py::test_generation_service_returns_render_failure_without_raising`
-  - `web/src/test/frontend.test.tsx::test_pages_error_shows_hint_and_midi_fallback_download`
-  - `web/src/test/frontend.test.tsx::test_store_polling_eight_failures_become_connection_error`
-  - `web/src/test/frontend.test.tsx::test_store_polling_missing_job_becomes_unavailable_error`
+  - `web/src/test/frontend.test.tsx::Checks that a missing music request is reported as unavailable.`
+  - `web/src/test/frontend.test.tsx::Checks that an audio problem explains itself and still offers the music file.`
+  - `web/src/test/frontend.test.tsx::Checks that repeated service failures become a connection warning.`
 - `US-11`
-  - `web/src/test/frontend.test.tsx::test_store_reset_actions_preserve_or_clear_setup_as_defined`
+  - `web/src/test/frontend.test.tsx::Checks that retrying, starting over, and closing update the setup as expected.`
 - `US-12`
   - `tests/component/test_job_service.py::test_job_service_close_stops_worker`
-  - `web/e2e/app.spec.ts::test_e2e_close_app_shows_ended_session`
-  - `web/src/test/frontend.test.tsx::test_store_reset_actions_preserve_or_clear_setup_as_defined`
+  - `web/e2e/app.spec.ts::Checks that closing the app shows that the session has ended.`
+  - `web/src/test/frontend.test.tsx::Checks that retrying, starting over, and closing update the setup as expected.`
 - `US-14`
-  - `web/src/test/frontend.test.tsx::test_pages_arrow_key_switches_style_radio`
+  - `web/src/test/frontend.test.tsx::Checks that arrow keys move the selected music style.`
 - `US-21`
   - `tests/test_architecture.py::test_architecture_modules_are_flat_and_obey_dependency_rules`
   - `tests/test_architecture.py::test_architecture_modules_import_without_model_runtime`
   - `tests/test_smoke.py::test_demo_api_journey_completes_and_downloads_both_formats[baroque]`
   - `tests/test_smoke.py::test_demo_api_journey_completes_and_downloads_both_formats[romantic]`
-  - `web/e2e/app.spec.ts::test_e2e_demo_upload_generates_and_downloads_both_formats`
+  - `web/e2e/app.spec.ts::Checks that a demo upload creates music and offers music and audio downloads.`
 
 Requirement IDs with no test
 

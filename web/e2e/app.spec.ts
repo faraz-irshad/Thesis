@@ -11,7 +11,7 @@ async function generateDemo(page) {
 }
 
 // @req US-01,US-02,US-09,US-21
-test('test_e2e_demo_upload_generates_and_downloads_both_formats', async ({ page }) => {
+test('Checks that a demo upload creates music and offers music and audio downloads.', async ({ page }) => {
   await generateDemo(page);
 
   const midiDownload = page.waitForEvent('download');
@@ -23,7 +23,7 @@ test('test_e2e_demo_upload_generates_and_downloads_both_formats', async ({ page 
 });
 
 // @req US-04
-test('test_e2e_upload_rejects_unsupported_extension', async ({ page }) => {
+test('Checks that unsupported uploads are rejected with a clear message.', async ({ page }) => {
   await page.goto('/');
   await page.locator('input[aria-label="Upload melody MIDI file"]').setInputFiles({
     name: 'notes.txt',
@@ -37,7 +37,7 @@ test('test_e2e_upload_rejects_unsupported_extension', async ({ page }) => {
 });
 
 // @req US-03
-test('test_e2e_health_failure_warns_and_disables_generate', async ({ page }) => {
+test('Checks that a disconnected service warns the user and disables music creation.', async ({ page }) => {
   await page.route('**/api/health', (route) => route.abort());
   await page.goto('/');
   await expect(page.getByText('Local generation service is disconnected')).toBeVisible();
@@ -45,7 +45,7 @@ test('test_e2e_health_failure_warns_and_disables_generate', async ({ page }) => 
 });
 
 // @req US-12
-test('test_e2e_close_app_shows_ended_session', async ({ page }) => {
+test('Checks that closing the app shows that the session has ended.', async ({ page }) => {
   await generateDemo(page);
   await page.getByRole('button', { name: 'Close app' }).click();
 

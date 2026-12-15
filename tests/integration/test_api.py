@@ -30,6 +30,7 @@ def upload(client, payload=None, style="baroque", headers=None):
 @pytest.mark.req("US-03")
 @pytest.mark.parametrize("mode,demo_ready", [("real", None), ("demo", True), ("demo", False)])
 def test_api_health_reports_service_mode(client_factory, mode, demo_ready):
+    """Checks that the health page reports the selected service mode and demo availability."""
     with client_factory(mode=mode, demo_ready=demo_ready) as (client, _jobs):
         response = client.get("/api/health")
         assert response.status_code == 200
@@ -39,6 +40,7 @@ def test_api_health_reports_service_mode(client_factory, mode, demo_ready):
 @pytest.mark.integration
 @pytest.mark.req("US-01", "US-05")
 def test_api_create_job_returns_accepted_status(client):
+    """Checks that a valid music upload is accepted and placed in the waiting line."""
     response = upload(client)
 
     assert response.status_code == 202
@@ -49,6 +51,7 @@ def test_api_create_job_returns_accepted_status(client):
 @pytest.mark.integration
 @pytest.mark.req("US-04")
 def test_api_rejects_bad_style(client):
+    """Checks that a request using an unsupported music style is rejected clearly."""
     response = upload(client, style="classical")
 
     assert response.status_code == 400
@@ -58,6 +61,7 @@ def test_api_rejects_bad_style(client):
 @pytest.mark.integration
 @pytest.mark.req("US-04")
 def test_api_rejects_empty_upload(client):
+    """Checks that an empty music upload is rejected."""
     response = upload(client, payload=b"")
 
     assert response.status_code == 400
@@ -66,6 +70,7 @@ def test_api_rejects_empty_upload(client):
 @pytest.mark.integration
 @pytest.mark.req("US-04")
 def test_api_rejects_content_length_mismatch(client):
+    """Checks that an upload is rejected when its stated size does not match the data received."""
     response = upload(client, payload=b"abc", headers={"Content-Length": "8", "X-Upload-Filename": "x.mid"})
 
     assert response.status_code == 400
@@ -75,6 +80,7 @@ def test_api_rejects_content_length_mismatch(client):
 @pytest.mark.integration
 @pytest.mark.req("US-04")
 def test_api_rejects_unparsable_midi(client):
+    """Checks that a file that cannot be read as music is rejected with a clear error."""
     response = upload(client, payload=b"not a midi file")
 
     assert response.status_code == 400
@@ -84,6 +90,7 @@ def test_api_rejects_unparsable_midi(client):
 @pytest.mark.integration
 @pytest.mark.req("US-04")
 def test_api_rejects_upload_over_byte_limit(client):
+    """Checks that uploads larger than the allowed file size are refused."""
     response = upload(
         client,
         payload=b"x",
@@ -96,6 +103,7 @@ def test_api_rejects_upload_over_byte_limit(client):
 @pytest.mark.integration
 @pytest.mark.req("US-10")
 def test_api_rejects_job_when_queue_is_full(client_factory):
+    """Checks that the service refuses another request when its waiting line is full."""
     generator = BlockingGenerator()
     payload = make_midi_bytes([(0.0, 0.5, 60)])
     with client_factory(generator=generator, queue_size=1) as (client, _jobs):
@@ -117,6 +125,7 @@ def test_api_rejects_job_when_queue_is_full(client_factory):
     ["/api/jobs/unknown", "/api/jobs/unknown/midi", "/api/jobs/unknown/wav", "/api/previews/unknown"],
 )
 def test_api_returns_not_found_for_unknown_resources(client, path):
+    """Checks that requests for unknown music, audio, or previews return a not-found response."""
     assert client.get(path).status_code == 404
 
 
@@ -124,6 +133,7 @@ def test_api_returns_not_found_for_unknown_resources(client, path):
 @pytest.mark.req("US-09")
 @pytest.mark.parametrize("suffix", ["midi", "wav"])
 def test_api_returns_conflict_for_unfinished_result(client_factory, suffix):
+    """Checks that music or audio cannot be downloaded before a request is finished."""
     generator = BlockingGenerator()
     payload = make_midi_bytes([(0.0, 0.5, 60)])
     with client_factory(generator=generator) as (client, _jobs):
@@ -138,6 +148,7 @@ def test_api_returns_conflict_for_unfinished_result(client_factory, suffix):
 @pytest.mark.integration
 @pytest.mark.req("US-09")
 def test_api_downloads_completed_midi_and_wav(client):
+    """Checks that finished music and audio can be downloaded with the expected names and contents."""
     submitted = upload(client).json()
     job = wait_for_job(client, submitted["id"])
 
@@ -157,6 +168,7 @@ def test_api_downloads_completed_midi_and_wav(client):
 @pytest.mark.integration
 @pytest.mark.req("US-09")
 def test_api_supports_valid_and_invalid_byte_ranges(client):
+    """Checks that part of a finished music file can be requested and invalid ranges are refused."""
     submitted = upload(client).json()
     job = wait_for_job(client, submitted["id"])
     url = job["midi_url"]
@@ -171,6 +183,7 @@ def test_api_supports_valid_and_invalid_byte_ranges(client):
 @pytest.mark.integration
 @pytest.mark.req("US-06")
 def test_api_renders_and_serves_input_preview(client_factory):
+    """Checks that an uploaded melody preview can be prepared and played."""
     payload = make_midi_bytes([(0.0, 0.08, 60)])
     with client_factory(renderer=NumpyRenderer(sample_rate=8000)) as (client, _jobs):
         submitted = client.post("/api/previews", content=payload, headers={"X-Upload-Filename": "input.mid"})

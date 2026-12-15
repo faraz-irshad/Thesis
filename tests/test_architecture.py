@@ -43,6 +43,7 @@ def _local_imports(path: Path) -> set[str]:
 @pytest.mark.structure
 @pytest.mark.req("US-21")
 def test_architecture_modules_are_flat_and_obey_dependency_rules():
+    """Checks that project parts remain organized and connected according to the agreed design."""
     paths = {path.stem: path for path in SOURCE_ROOT.glob("*.py") if path.stem != "__init__"}
     assert set(paths) == MODULES
     assert not any(
@@ -78,5 +79,6 @@ def test_architecture_modules_are_flat_and_obey_dependency_rules():
 @pytest.mark.structure
 @pytest.mark.req("US-21")
 def test_architecture_modules_import_without_model_runtime():
+    """Checks that every project part can be opened without loading the large music model."""
     for module_name in sorted(MODULES):
         importlib.import_module(f"accompaniment.{module_name}")

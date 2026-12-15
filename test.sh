@@ -53,7 +53,7 @@ run_step \
   run_python_tests
 run_step \
   'Frontend component tests (Vitest)' \
-  npm --prefix "$ROOT_DIR/web" test
+  npm --prefix "$ROOT_DIR/web" test -- --reporter=verbose
 run_step \
   'Frontend TypeScript check and production build' \
   npm --prefix "$ROOT_DIR/web" run build

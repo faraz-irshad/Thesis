@@ -17,6 +17,7 @@ from conftest import make_midi_bytes
 @pytest.mark.unit
 @pytest.mark.req("US-04", "US-07")
 def test_codec_roundtrips_non_drum_note_values(midi_codec):
+    """Checks that saved and reopened music keeps each note's pitch, strength, and timing."""
     source = [Note(0.0, 0.5, 60, 91), Note(0.5, 0.9, 64, 73)]
 
     decoded = midi_codec.decode(midi_codec.encode(Melody(source)))
@@ -29,6 +30,7 @@ def test_codec_roundtrips_non_drum_note_values(midi_codec):
 @pytest.mark.unit
 @pytest.mark.req("US-04")
 def test_codec_ignores_drum_instruments(midi_codec):
+    """Checks that drum sounds are left out when reading an uploaded melody."""
     payload = make_midi_bytes([(0.0, 0.5, 60)], drum_notes=[(0.0, 0.5, 36)])
 
     assert [note.pitch for note in midi_codec.decode(payload).notes] == [60]
@@ -37,6 +39,7 @@ def test_codec_ignores_drum_instruments(midi_codec):
 @pytest.mark.unit
 @pytest.mark.req("US-06")
 def test_numpy_renderer_produces_wav_data():
+    """Checks that generated audio is returned as a readable sound file."""
     from accompaniment.midi import Melody, NumpyRenderer
 
     payload = PrettyMidiCodec().encode(Melody([Note(0.0, 0.08, 60)]))
@@ -50,6 +53,7 @@ def test_numpy_renderer_produces_wav_data():
 @pytest.mark.unit
 @pytest.mark.req("US-06")
 def test_render_wav_writes_readable_numpy_audio(tmp_path):
+    """Checks that saved audio uses the requested playback rate and contains sound."""
     midi = pretty_midi.PrettyMIDI()
     instrument = pretty_midi.Instrument(program=0)
     instrument.notes.append(pretty_midi.Note(80, 60, 0.0, 0.08))
@@ -67,6 +71,7 @@ def test_render_wav_writes_readable_numpy_audio(tmp_path):
 @pytest.mark.unit
 @pytest.mark.req("US-07")
 def test_balance_changes_velocity_without_mutating_source():
+    """Checks that melody and accompaniment volumes are balanced without changing the original music."""
     midi = pretty_midi.PrettyMIDI()
     instrument = pretty_midi.Instrument(program=0)
     instrument.notes.extend([
@@ -88,6 +93,7 @@ def test_balance_changes_velocity_without_mutating_source():
 @pytest.mark.unit
 @pytest.mark.req("US-07")
 def test_balance_uses_closest_one_to_one_note_match():
+    """Checks that each melody note is matched to only its closest counterpart when balancing volume."""
     midi = pretty_midi.PrettyMIDI()
     instrument = pretty_midi.Instrument(program=0)
     instrument.notes.extend([
@@ -116,6 +122,7 @@ def test_balance_uses_closest_one_to_one_note_match():
     ],
 )
 def test_balance_rejects_invalid_parameters(kwargs):
+    """Checks that invalid sound balancing settings are rejected."""
     with pytest.raises(ValueError):
         balance_melody_accompaniment(pretty_midi.PrettyMIDI(), [], **kwargs)
 
@@ -124,5 +131,6 @@ def test_balance_rejects_invalid_parameters(kwargs):
 @pytest.mark.req("US-06")
 @pytest.mark.parametrize("backend,sr", [("unknown", 8000), ("numpy", 0)])
 def test_render_wav_rejects_invalid_backend_or_sample_rate(backend, sr):
+    """Checks that unsupported audio settings are rejected before sound is saved."""
     with pytest.raises(ValueError):
         render_wav(pretty_midi.PrettyMIDI(), "unused.wav", sr=sr, backend=backend)

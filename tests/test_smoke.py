@@ -13,6 +13,7 @@ from conftest import make_midi_bytes
 def test_demo_api_journey_completes_and_downloads_both_formats(
     tmp_path, client_factory, style
 ):
+    """Checks that a demo request creates finished music and audio that can both be downloaded."""
     input_notes = [Note(0.0, 0.5, 60), Note(0.5, 1.0, 64)]
     payload = make_midi_bytes(input_notes)
     codec = PrettyMidiCodec()

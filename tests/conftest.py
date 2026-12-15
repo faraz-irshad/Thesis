@@ -136,6 +136,9 @@ def client(client_factory):
 
 
 _KNOWN_REQUIREMENTS = {f"US-{number:02d}" for number in range(1, 22)}
+_TEST_DESCRIPTIONS: dict[str, str] = {}
+_TEST_REPORTS: dict[str, list[pytest.TestReport]] = {}
+_CONFIG: pytest.Config | None = None
 
 
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
@@ -189,6 +192,8 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
 
 
 def pytest_configure(config: pytest.Config) -> None:
+    global _CONFIG
+    _CONFIG = config
     config.addinivalue_line("markers", "unit: isolated unit test")
     config.addinivalue_line("markers", "component: component-level test")
     config.addinivalue_line("markers", "integration: integration test")
@@ -198,3 +203,34 @@ def pytest_configure(config: pytest.Config) -> None:
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
     random.Random(42).shuffle(items)
+    _TEST_DESCRIPTIONS.update(
+        {
+            item.nodeid: (getattr(item.obj, "__doc__", None) or "").strip()
+            for item in items
+        }
+    )
+
+
+def pytest_runtest_logreport(report: pytest.TestReport) -> None:
+    reports = _TEST_REPORTS.setdefault(report.nodeid, [])
+    reports.append(report)
+    if report.when != "teardown":
+        return
+
+    if any(phase.failed for phase in reports):
+        outcome = "FAIL"
+    elif any(phase.skipped for phase in reports):
+        outcome = "SKIP"
+    else:
+        outcome = "PASS"
+    description = _TEST_DESCRIPTIONS.get(report.nodeid) or "NO DESCRIPTION"
+    line = f"{outcome}  {report.nodeid}  {description}"
+    terminal_reporter = (
+        _CONFIG.pluginmanager.getplugin("terminalreporter") if _CONFIG else None
+    )
+    if terminal_reporter is None:
+        print(line)
+    else:
+        terminal_reporter.write_line("")
+        terminal_reporter.write_line(line)
+    del _TEST_REPORTS[report.nodeid]

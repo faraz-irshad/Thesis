@@ -55,6 +55,7 @@ def wait_for_preview(service, preview_id):
 @pytest.mark.component
 @pytest.mark.req("US-05", "US-08")
 def test_job_service_completes_valid_generation(melody):
+    """Checks that a valid music request finishes successfully."""
     service = make_service()
     try:
         submitted = service.submit(melody, Style.BAROQUE, "melody.mid")
@@ -68,6 +69,7 @@ def test_job_service_completes_valid_generation(melody):
 @pytest.mark.component
 @pytest.mark.req("US-10")
 def test_job_service_rejects_submission_when_queue_is_full(melody):
+    """Checks that new music requests are refused when all available places are occupied."""
     generator = BlockingGenerator()
     service = make_service(generator, queue_size=1)
     try:
@@ -84,6 +86,7 @@ def test_job_service_rejects_submission_when_queue_is_full(melody):
 @pytest.mark.component
 @pytest.mark.req("US-08", "US-10")
 def test_job_service_records_generator_exception(melody):
+    """Checks that a music creation failure is recorded as a failed request with a clear error."""
     service = make_service(FailingGenerator())
     try:
         submitted = service.submit(melody, Style.BAROQUE, "melody.mid")
@@ -97,6 +100,7 @@ def test_job_service_records_generator_exception(melody):
 @pytest.mark.component
 @pytest.mark.req("US-06")
 def test_job_service_renders_input_preview(melody):
+    """Checks that a melody preview becomes ready and can be played."""
     service = make_service(EchoGenerator())
     try:
         request = InputPreview("preview-1", "melody.mid", melody, len(melody.notes), melody.endpoint)
@@ -111,6 +115,7 @@ def test_job_service_renders_input_preview(melody):
 @pytest.mark.component
 @pytest.mark.req("US-05")
 def test_job_service_returns_independent_status_copies(melody):
+    """Checks that changing a displayed request status does not change its actual status."""
     generator = BlockingGenerator()
     service = make_service(generator)
     try:
@@ -129,6 +134,7 @@ def test_job_service_returns_independent_status_copies(melody):
 @pytest.mark.component
 @pytest.mark.req("US-12")
 def test_job_service_close_stops_worker(melody):
+    """Checks that closing the music service stops its background work."""
     service = make_service()
 
     service.close()
@@ -140,6 +146,7 @@ def test_job_service_close_stops_worker(melody):
 @pytest.mark.req("US-03")
 @pytest.mark.parametrize("mode", ["real", "demo"])
 def test_api_factory_builds_requested_mode_without_model_runtime(monkeypatch, mode, tmp_path):
+    """Checks that the service starts in the selected mode and reports demo availability correctly."""
     config_path = Path(__file__).resolve().parents[2] / "config.yaml"
     settings = Settings.from_yaml(config_path)
     settings = replace(settings, rendering=replace(settings.rendering, backend="numpy"))

@@ -61,7 +61,7 @@ afterEach(() => resetStore());
 
 describe('flow store', () => {
   // @req US-05
-  it('test_store_generate_enters_status_after_accepted_submission', async () => {
+  it('Checks that an accepted music request opens the progress page.', async () => {
     installSubmissionHandlers();
     useFlowStore.setState({ file: new File(['midi'], 'melody.mid') });
 
@@ -72,7 +72,7 @@ describe('flow store', () => {
   });
 
   // @req US-05
-  it('test_store_polling_moves_completed_job_to_result', async () => {
+  it('Checks that a finished music request opens the results page.', async () => {
     vi.useFakeTimers();
     installSubmissionHandlers();
     server.use(
@@ -89,7 +89,7 @@ describe('flow store', () => {
   });
 
   // @req US-10
-  it('test_store_polling_eight_failures_become_connection_error', async () => {
+  it('Checks that repeated service failures become a connection warning.', async () => {
     vi.useFakeTimers();
     installSubmissionHandlers();
     server.use(http.get('http://localhost/api/jobs/job-1', () => HttpResponse.json(
@@ -105,7 +105,7 @@ describe('flow store', () => {
   });
 
   // @req US-10
-  it('test_store_polling_missing_job_becomes_unavailable_error', async () => {
+  it('Checks that a missing music request is reported as unavailable.', async () => {
     vi.useFakeTimers();
     installSubmissionHandlers();
     server.use(http.get('http://localhost/api/jobs/job-1', () => HttpResponse.json(
@@ -120,7 +120,7 @@ describe('flow store', () => {
   });
 
   // @req US-08
-  it('test_store_polling_zero_accompaniment_becomes_failure', async () => {
+  it('Checks that a finished request with no added music is treated as a failure.', async () => {
     vi.useFakeTimers();
     installSubmissionHandlers();
     server.use(http.get('http://localhost/api/jobs/job-1', () => HttpResponse.json(job({
@@ -134,7 +134,7 @@ describe('flow store', () => {
   });
 
   // @req US-09
-  it('test_store_polling_audio_failure_keeps_midi_download_url', async () => {
+  it('Checks that an audio problem still leaves the music download available.', async () => {
     vi.useFakeTimers();
     installSubmissionHandlers();
     server.use(http.get('http://localhost/api/jobs/job-1', () => HttpResponse.json(job({
@@ -150,7 +150,7 @@ describe('flow store', () => {
   });
 
   // @req US-11,US-12
-  it('test_store_reset_actions_preserve_or_clear_setup_as_defined', () => {
+  it('Checks that retrying, starting over, and closing update the setup as expected.', () => {
     const file = new File(['midi'], 'melody.mid');
     useFlowStore.setState({ file, style: 'romantic', phase: 'error', error: {
       kind: 'connection', title: 'lost', reason: 'offline',
@@ -172,7 +172,7 @@ describe('flow store', () => {
 
 describe('pages', () => {
   // @req US-03
-  it('test_pages_generate_disabled_for_missing_file_or_unavailable_service', () => {
+  it('Checks that music creation is only available when a file and service are ready.', () => {
     renderPage(<UploadPage />);
     const generate = screen.getByRole('button', { name: 'Generate piano accompaniment' });
     expect(generate).toBeDisabled();
@@ -189,7 +189,7 @@ describe('pages', () => {
   it.each([
     ['unsupported extension', new File(['x'], 'melody.wav')],
     ['oversized file', fileWithSize('melody.mid', 20 * 1024 * 1024 + 1)],
-  ])('test_pages_file_checks_reject_%s', async (_condition, file) => {
+  ])('Checks that invalid uploads are rejected: %s.', async (_condition, file) => {
     useFlowStore.setState({ file, health: { available: true } });
     renderPage(<UploadPage />);
     fireEvent.click(screen.getByRole('button', { name: 'Generate piano accompaniment' }));
@@ -198,7 +198,7 @@ describe('pages', () => {
   });
 
   // @req US-14
-  it('test_pages_arrow_key_switches_style_radio', () => {
+  it('Checks that arrow keys move the selected music style.', () => {
     renderPage(<UploadPage />);
     const baroque = screen.getByRole('radio', { name: /Baroque/ });
     fireEvent.keyDown(baroque, { key: 'ArrowRight' });
@@ -208,7 +208,7 @@ describe('pages', () => {
   });
 
   // @req US-06
-  it('test_pages_playing_second_audio_pauses_first', () => {
+  it('Checks that playing one sound pauses the other.', () => {
     audioHarness.paused.length = 0;
     useFlowStore.setState({ job: job({
       status: 'completed', wav_url: '/out.wav', midi_url: '/out.mid',
@@ -222,7 +222,7 @@ describe('pages', () => {
   });
 
   // @req US-10,US-09
-  it('test_pages_error_shows_hint_and_midi_fallback_download', () => {
+  it('Checks that an audio problem explains itself and still offers the music file.', () => {
     useFlowStore.setState({ error: {
       kind: 'render_failed', title: 'Audio rendering failed', reason: 'renderer offline',
       midiUrl: '/api/jobs/job-1/midi',
